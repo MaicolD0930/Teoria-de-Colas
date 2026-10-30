@@ -1,0 +1,168 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #e6eeea;
+  --paper: #f4f7f5;
+  --ink: #1c2823;
+  --mut: #53635c;
+  --line: #c3cfc8;
+  --soft: #d7e3dc;
+  --acc: #6a4510;
+  --signal: #e2b12a;
+  --station: #1c2416;
+  --t0: #1b7a45;
+  --t1: #1d5c86;
+  --t2: #c45512;
+  --busy: #b42318;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #101614;
+  --paper: #18211d;
+  --ink: #e7eee9;
+  --mut: #a3b5ab;
+  --line: #2c3b34;
+  --soft: #22302a;
+  --acc: #f0c44a;
+  --signal: #f0c44a;
+  --t0: #5dca86;
+  --t1: #7eb6dc;
+  --t2: #f0a06a;
+  --busy: #ff8d7d;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-mut: var(--mut);
+  --color-line: var(--line);
+  --color-soft: var(--soft);
+  --color-acc: var(--acc);
+  --color-signal: var(--signal);
+  --color-station: var(--station);
+  --color-t0: var(--t0);
+  --color-t1: var(--t1);
+  --color-t2: var(--t2);
+  --color-busy: var(--busy);
+  --font-sans: 'Figtree', 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.num,
+button,
+nav,
+header,
+legend {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+button,
+nav,
+header,
+legend,
+input {
+  letter-spacing: 0;
+  font-family: var(--font-display);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.katex {
+  font-size: 1.08em;
+}
+
+.katex-display {
+  margin: 0.4em 0;
+  text-align: left;
+}
+
+.katex-display > .katex {
+  text-align: left;
+}
+
+.hover-tex [data-tip] {
+  cursor: help;
+  border-bottom: 1.5px solid var(--signal);
+  padding: 0 1px;
+  transition: background-color 0.15s;
+}
+
+.hover-tex [data-tip]:hover,
+.hover-tex [data-tip].is-active {
+  background: color-mix(in srgb, var(--signal) 35%, transparent);
+}
+
+.hover-tex [data-tip]:focus-visible {
+  outline-offset: 1px;
+}
+
+input[type='range'] {
+  accent-color: var(--signal);
+}
+
+input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.door-bar {
+  transform-origin: left center;
+  animation: door-open 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes door-open {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door-bar {
+    animation: none;
+  }
+}
