@@ -83,7 +83,7 @@ export function RatesChart() {
           <Tooltip {...tooltip} formatter={(v, n) => [`${fmt(Number(v), 1)} pers/min`, n]} />
           <Legend {...legend} />
           {(['d1', 'd2', 'd3'] as const).map((k, i) => (
-            <Bar key={k} dataKey={k} name={`Día ${i + 1}`} radius={[3, 3, 0, 0]}>
+            <Bar key={k} dataKey={k} name={`Día ${i + 1}`} fill="var(--acc)" fillOpacity={0.4 + i * 0.25} radius={[3, 3, 0, 0]}>
               {data.map((r) => (
                 <Cell key={r.interval} fill={r[k] > MU ? 'var(--busy)' : 'var(--acc)'} fillOpacity={0.4 + i * 0.25} />
               ))}

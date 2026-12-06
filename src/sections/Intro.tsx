@@ -21,8 +21,8 @@ export function Hero() {
           </h1>
           <Squiggle />
           <p className="mt-6 max-w-2xl text-xl leading-relaxed text-mut">
-            En lapso de 5:45 a las 6:05 a.m. la fila llega hasta las escaleras del Metro, qué dicen los modelos M/M/1, M/M/2 y M/D/1, y
-            cuánto cuesta cada alternativa.
+            Entre las 5:45 y las 6:05 a.m. la fila llega hasta las escaleras del Metro. Aquí se muestra cómo se midió el sistema,
+            qué dicen los modelos M/M/1, M/M/2 y M/D/1, y cuánto cuesta cada alternativa.
           </p>
           <div className="mt-10 grid gap-6 sm:grid-cols-[auto_1fr] sm:gap-12">
             <ul className="space-y-1 font-semibold">
@@ -39,7 +39,7 @@ export function Hero() {
         </motion.div>
         <figure>
           <img
-            src="/foto2.jpg"
+            src={`${import.meta.env.BASE_URL}foto2.jpg`}
             alt="Fila de estudiantes esperando frente a la portería, con las escaleras de la estación Poblado al fondo."
             className="aspect-[4/3] w-full border border-line object-cover"
           />
@@ -64,7 +64,8 @@ export function Problem() {
       title="A las 5:45 a.m. el Metro descarga pasajeros y hay un solo celador"
       lead={
         <>
-          En lapso de 5:45 a las 6:05 a.m. el Metro descarga pasajeros y hay un solo celador.
+          Entre las 5:45 y las 6:05 a.m., antes de las clases de 6:00, el Metro descarga oleadas de pasajeros y un único celador
+          valida el ingreso con lector óptico.
         </>
       }
     >
@@ -88,7 +89,7 @@ export function Problem() {
           <div>
             <dt className="text-sm text-mut">Pico 6:00–6:05</dt>
             <dd className="num text-4xl font-bold text-busy">
-              20<span className="mt-1 block text-base font-medium text-mut"> Personas/min</span>
+              16.9<span className="mt-1 block text-base font-medium text-mut"> /min</span>
             </dd>
           </div>
           <div>
@@ -141,11 +142,11 @@ export function Place() {
         </dl>
         <div className="grid gap-4 sm:grid-cols-2">
           <figure>
-            <img src="/foto1.jpg" alt="El celador escanea el carné de un estudiante con el lector óptico en la puerta de la portería." className="aspect-[4/3] w-full border border-line object-cover" loading="lazy" />
+            <img src={`${import.meta.env.BASE_URL}foto1.jpg`} alt="El celador escanea el carné de un estudiante con el lector óptico en la puerta de la portería." className="aspect-[4/3] w-full border border-line object-cover" loading="lazy" />
             <figcaption className="mt-2 text-sm text-mut">El celador valida el carné con el lector óptico.</figcaption>
           </figure>
           <figure className="sm:mt-12">
-            <img src="/foto2.jpg" alt="Fila de estudiantes esperando frente a la portería, con las escaleras de la estación Poblado al fondo." className="aspect-[4/3] w-full border border-line object-cover" loading="lazy" />
+            <img src={`${import.meta.env.BASE_URL}foto2.jpg`} alt="Fila de estudiantes esperando frente a la portería, con las escaleras de la estación Poblado al fondo." className="aspect-[4/3] w-full border border-line object-cover" loading="lazy" />
             <figcaption className="mt-2 text-sm text-mut">La fila crece desde la puerta hacia las escaleras de la estación.</figcaption>
           </figure>
         </div>
@@ -198,10 +199,10 @@ function QueueDiagram() {
         </marker>
       </defs>
       <g fill="var(--mut)" fontSize="13" fontFamily="system-ui" textAnchor="middle">
-        <text x="55" y="60">λ = 12 Pers/min</text>
+        <text x="55" y="60">λ = 12 pers/min</text>
         <text x="235" y="130">Fila única · FIFO · capacidad ilimitada</text>
         <text x="480" y="80" fill="currentColor" fontWeight="700">K = 1</text>
-        <text x="480" y="138">µ = 15Pers/min</text>
+        <text x="480" y="138">µ = 15 pers/min</text>
         <text x="575" y="60">salida</text>
       </g>
     </svg>

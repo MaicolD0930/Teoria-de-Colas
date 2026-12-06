@@ -19,7 +19,7 @@ export function CurrentModel({ costs }: { costs: Costs }) {
   return (
     <Section
       id="actual"
-      kicker="Simulación 1 · Sistema actual"
+      kicker="4 · Modelo actual · Simulación 1"
       title="M/M/1: un celador, llegadas Poisson y servicio exponencial"
       lead={
         <>
@@ -152,7 +152,7 @@ export function Proposal1({ costs }: { costs: Costs }) {
   return (
     <Section
       id="propuesta-1"
-      kicker="Simulación 2 · Propuesta 1"
+      kicker="6 · Propuesta 1 · Simulación 2"
       title="M/M/2: un segundo celador en la hora pico"
       lead="Asignar un segundo guarda con lector de código de barras de 5:45 a 6:05 a.m., compartiendo la misma fila. Parámetros: λ = 12, µ = 15 y K = 2."
       reveal={false}
@@ -210,7 +210,7 @@ export function Proposal2({ costs }: { costs: Costs }) {
   return (
     <Section
       id="propuesta-2"
-      kicker="Simulación 3 · Propuesta 2"
+      kicker="6 · Propuesta 2 · Simulación 3"
       title="M/D/1: un torniquete automático de 4 segundos fijos"
       lead="Reemplazar la revisión humana por un torniquete con lector óptico o biométrico fijo, que atiende a todos exactamente en 4 segundos. Parámetros: λ = 12 y µ = 15."
       reveal={false}
