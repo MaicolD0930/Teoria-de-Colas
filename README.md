@@ -1,90 +1,173 @@
-# Teoría de colas en la portería Metro Poblado
+# Teoría de Colas · Portería Metro Poblado
 
-Sitio del trabajo práctico de Investigación de Operaciones sobre la fila de la portería peatonal del Politécnico Colombiano Jaime Isaza Cadavid, en la sede El Poblado (estación Metro Poblado, Medellín).
+[![GitHub Pages](https://img.shields.io/badge/Demo%20en%20línea-GitHub%20Pages-1b7a45?style=flat-square&logo=github)](https://maicold0930.github.io/Teoria-de-Colas/)
+[![Deploy to GitHub Pages](https://github.com/MaicolD0930/Teoria-de-Colas/actions/workflows/deploy.yml/badge.svg)](https://github.com/MaicolD0930/Teoria-de-Colas/actions/workflows/deploy.yml)
+![React](https://img.shields.io/badge/React-19-149eca?style=flat-square&logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178c6?style=flat-square&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646cff?style=flat-square&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06b6d4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-10%20tests-6e9f18?style=flat-square&logo=vitest&logoColor=white)
 
-Entre las 5:45 y las 6:05 a.m. el Metro descarga pasajeros y un solo celador revisa el carné. La fila llega hasta las escaleras. El sitio cuenta cómo se midió ese sistema, calcula los modelos M/M/1, M/M/2 y M/D/1, y compara el costo de cada alternativa.
+Aplicación web interactiva del trabajo práctico de **Investigación de Operaciones** sobre la congestión en la portería peatonal del **Politécnico Colombiano Jaime Isaza Cadavid** (sede El Poblado, acceso contiguo a la estación Poblado del Metro de Medellín).
 
-## Contexto
+Entre las **5:45 y las 6:05 a.m.**, el Metro descarga oleadas de pasajeros y un solo celador valida el ingreso con lector óptico, haciendo que la fila se desborde hacia las escaleras. Esta herramienta transforma el informe analítico en una experiencia interactiva con **simulación de eventos discretos en tiempo real**, fórmulas explicables y análisis económico editable para contrastar los modelos **M/M/1**, **M/M/2** y **M/D/1**.
 
-Durante tres mañanas se observaron 20 minutos (5:45–6:05 a.m.). En total se contaron 720 personas.
+> **Link de acceso:** https://maicold0930.github.io/Teoria-de-Colas/
 
-La demanda no es pareja. El promedio de llegadas por intervalo de 5 minutos (Tabla 1) baja hacia las 5:50 y se dispara entre las 6:00 y las 6:05:
+<p align="center">
+  <img src="docs/preview-portada.png" alt="Portada de la aplicación interactiva de Teoría de Colas en la portería Metro Poblado" width="92%" />
+</p>
 
-| Intervalo | Promedio | Tasa |
-| --- | ---: | ---: |
-| 5:45–5:50 | 50,7 personas | 10,1 pers/min |
-| 5:50–5:55 | 41,3 personas | 8,3 pers/min |
-| 5:55–6:00 | 63,3 personas | 12,7 pers/min |
-| 6:00–6:05 | 84,7 personas | 16,9 pers/min |
+---
 
-Hay tres formas de llegar a la puerta (Tablas 2 y 3):
+## Vista previa de la aplicación
 
-| Tipo | Proporción | Tiempo promedio |
-| --- | ---: | ---: |
-| Carné listo | 30 % (216) | 2,0 s |
-| Busca en el bolso | 60 % (432) | 4,5 s |
-| Validación manual | 10 % (72) | 6,8 s |
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/preview-simulacion.png" alt="Simulación animada M/M/1 sincronizada con métricas teóricas y simuladas" />
+      <br />
+      <sub><b>Simulador de eventos discretos (M/M/1, M/M/2 y M/D/1)</b><br/>Animación en Canvas sincronizadacon la tabla comparativa en vivo y gráfica de cola.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/preview-costos.png" alt="Análisis de sensibilidad económica y gráfica comparativa de costos por modelo" />
+      <br />
+      <sub><b>Análisis económico interactivo</b><br/>Permite modificar <i>C<sub>s</sub></i> y <i>C<sub>K</sub></i> en vivo, recalculando la gráfica apilada, la tabla comparativa y los tres simuladores.</sub>
+    </td>
+  </tr>
+</table>
 
-El tiempo promedio ponderado es β = 3,98 s, que el modelo redondea a 4 s. Con eso la tasa de servicio es µ = 60 / 4 = 15 personas por minuto. La tasa media de llegadas es λ = 720 / 60 = 12 personas por minuto.
+---
 
-## Contenido
+## Contexto y evidencias de campo
 
-La página recorre el informe y después deja correr las tres simulaciones.
+Durante tres jornadas consecutivas se observaron **20 minutos diarios (5:45–6:05 a.m.)**, registrando un total de **720 personas** en **60 minutos consolidados**. El sistema actual opera con **un único celador ($K = 1$)**, fila única **FIFO**, población infinita y capacidad ilimitada.
 
-1. **Portada.** El problema, los autores y la fila caminando hacia la portería.
-2. **El problema y el lugar.** Qué pasa a las 5:45 a.m. y cómo funciona la portería peatonal.
-3. **Objetivo.** Medir, modelar y proponer.
-4. **Notación de Kendall-Lee.** Llegadas Poisson, servicio exponencial y un celador (M/M/1).
-5. **Datos.** Tabla 1 de llegadas, Tabla 2 de tiempos y Tabla 3 de cómo llega la gente.
-6. **Parámetros.** Cómo se obtienen λ, β y µ, con la fórmula de β explicada al pasar el cursor.
-7. **Modelo actual (M/M/1).** Un celador. Las personas bajan la escalera, hacen una sola fila y pasan cuando el celador las llama. El letrero se pone rojo mientras atiende.
-8. **Análisis.** Por qué el promedio esconde los picos del Metro, la varianza del servicio y el efecto de tener un solo canal.
-9. **Propuesta 1 (M/M/2).** Un segundo celador de 5:45 a 6:05 a.m. Las dos porterías comparten la misma fila: atiende el celador que queda libre.
-10. **Propuesta 2 (M/D/1).** Un torniquete de 4 segundos fijos. La luz pasa a verde y la talanquera se levanta cuando alguien llega al lector.
-11. **Costos.** CT = Cs·Ls + CK·K. Los valores se pueden cambiar y se usan también en los simuladores.
-12. **Conclusiones.** Qué modelo alivia la fila y cuál sale más económico.
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="public/foto1.jpg" alt="El celador escanea el carné de un estudiante con lector óptico en la portería" />
+      <br />
+      <sub>Validación de ingreso con lector óptico en la portería peatonal.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="public/foto2.jpg" alt="Fila de estudiantes prolongándose hacia las escaleras de la estación Metro Poblado" />
+      <br />
+      <sub>Congestión de la fila prolongándose hacia las escaleras del Metro.</sub>
+    </td>
+  </tr>
+</table>
 
-Cada simulación permite λ constante (12 pers/min) u oleadas reales según la Tabla 1, velocidad 1×, 2.5× o 5× (la predeterminada es 2.5×), pausa y reinicio. El reloj y el paso de las personas avanzan juntos. Las medidas del panel salen del motor de cola, no del dibujo.
+---
 
-## Resultados del informe
+## Datos medidos y parámetros del modelo
 
-Con λ = 12 pers/min, µ = 15 pers/min y los costos de partida (Cs = 5.500, CK del celador = 20.000, CK del torniquete = 20.000):
+### Tabla 1 · Llegadas por intervalos de 5 minutos
 
-| | M/M/1 actual | M/M/2 | M/D/1 |
-| --- | ---: | ---: | ---: |
-| Utilización | ρ = 0,80 | 40 % por servidor | ρ = 0,80 |
-| Lq | 3,2 | 0,1523 | 1,6 |
-| Ls | 4 | 0,9523 | 2,4 |
-| Wq | 16 s | 0,76 s | 8 s |
-| Ws | 20 s | 4,76 s | 12 s |
-| Costo total | $42.000 | $45.238 | $33.200 |
+| Intervalo | Día 1 | Día 2 | Día 3 | Total | Promedio | Tasa media ($\lambda$) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 5:45 – 5:50 a.m. | 49 | 53 | 50 | 152 | 50,7 | 10,1 pers/min |
+| 5:50 – 5:55 a.m. | 37 | 44 | 43 | 124 | 41,3 | 8,3 pers/min |
+| 5:55 – 6:00 a.m. | 57 | 65 | 68 | 190 | 63,3 | 12,7 pers/min |
+| 6:00 – 6:05 a.m. | 79 | 86 | 89 | 254 | 84,7 | **16,9 pers/min** |
+| **Total jornada (20 min)** | **222** | **248** | **250** | **720** | **240,0** | **12,0 pers/min** |
 
-En M/M/1, P₀ = 0,20, P₄ = 8,19 % y P(L > 4) = 32,76 %. En M/M/2, P₀ = 0,4286. El torniquete es la opción de menor costo con estos valores.
+```mermaid
+xychart-beta
+    title "Tasa promedio de llegadas por bloque vs. capacidad del celador (pers/min)"
+    x-axis ["5:45-5:50", "5:50-5:55", "5:55-6:00", "6:00-6:05"]
+    y-axis "Personas por minuto" 0 --> 20
+    bar [10.1, 8.3, 12.7, 16.9]
+    line [15, 15, 15, 15]
+```
 
-## Cómo ejecutarlo
+> La línea horizontal marca la capacidad de un solo celador ($\mu = 15\text{ pers/min}$). Entre las **6:00 y 6:05 a.m.** la demanda supera la capacidad del servidor ($\rho > 1$ transitorio), explicando el desbordamiento de la fila.
 
-Hace falta Node.js con npm.
+### Tablas 2 y 3 · Comportamiento del usuario y tiempos de servicio
+
+| Condición operativa | Día 1 | Día 2 | Día 3 | Frecuencia (720) | Tiempo promedio ($t_i$) | Aporte a $\beta$ |
+| :--- | :---: | :---: | :---: | ---: | ---: | ---: |
+| Carné listo (físico o digital) | 1,0–2,0 s | 2,0–3,0 s | 1,5–2,5 s | 30 % (216) | 2,0 s | 0,60 s |
+| Busca en el bolso | 4,0–5,0 s | 4,0–5,0 s | 4,5–5,5 s | 60 % (432) | 4,5 s | 2,70 s |
+| Validación manual (cédula/horario) | 6,0–7,0 s | 6,0–8,0 s | 6,0–7,5 s | 10 % (72) | 6,8 s | 0,68 s |
+| **Total / Promedio ponderado ($\beta$)** | **4,1 s** | **3,9 s** | **4,0 s** | **100 % (720)** | **3,98 s ≈ 4,0 s** | **3,98 s** |
+
+$$\lambda = \frac{720\ \text{personas}}{60\ \text{minutos}} = 12\ \text{pers/min} \qquad \beta = \sum t_i w_i = 3.98\ \text{s} \approx 4\ \text{s} \qquad \mu = \frac{60}{4} = 15\ \text{pers/min}$$
+
+---
+
+## Resultados comparativos de los modelos
+
+Con $\lambda = 12\text{ pers/min}$, $\mu = 15\text{ pers/min}$ y los costos base del informe ($C_s = \$5.500\text{/h}$, $C_K = \$20.000\text{/h}$ por servidor):
+
+| Medida de desempeño | Actual · **M/M/1** | Propuesta 1 · **M/M/2** | Propuesta 2 · **M/D/1** |
+| :--- | ---: | ---: | ---: |
+| Descripción | 1 celador (servicio exponencial) | 2 celadores en paralelo | 1 torniquete automático (4 s fijos) |
+| Servidores ($K$) | 1 | 2 | 1 |
+| Utilización por servidor | 80 % ($\rho = 0,80$) | **40 %** ($U = 0,40$) | 80 % ($\rho = 0,80$) |
+| Probabilidad sistema vacío ($P_0$) | 0,20 (20 %) | **0,4286** (42,86 %) | 0,20 (20 %) |
+| Personas promedio en cola ($L_q$) | 3,2 | **0,1523** (−95,2 %) | 1,6 (−50 %) |
+| Personas promedio en sistema ($L_s$) | 4,0 | **0,9523** | 2,4 |
+| Espera promedio en cola ($W_q$) | 16 s | **0,76 s** | 8 s |
+| Tiempo promedio en sistema ($W_s$) | 20 s | **4,76 s** | 12 s |
+| **Costo total por hora ($CT$)** | **\$42.000** | **\$45.238** | **\$33.200 (Menor costo)** |
+
+> En el modelo actual **M/M/1**, la probabilidad de encontrar exactamente 4 personas es $P_4 = 8,19\%$ y la probabilidad de superar las 4 personas es $P(L > 4) = 32,76\%$.
+
+```mermaid
+xychart-beta
+    title "Costo total por hora CT = Cs·Ls + CK·K (miles de COP)"
+    x-axis ["M/M/1 (Actual)", "M/M/2 (2 celadores)", "M/D/1 (Torniquete)"]
+    y-axis "Miles de COP / hora" 0 --> 50
+    bar [42.0, 45.2, 33.2]
+```
+
+### Conclusiones y recomendaciones clave
+
+- **Corto plazo (medida de choque):** asignar un segundo guarda de **5:45 a 6:05 a.m.** (*M/M/2*) reduce la cola en un **95,2 %** y baja la espera a menos de 1 segundo por solo `$3.238/h` adicionales frente al esquema actual.
+- **Largo plazo (infraestructura):** instalar un torniquete automático (*M/D/1*) suprime la varianza humana, recorta la cola exactamente a la **mitad** con un solo canal y logra el **menor costo total (`$33.200/h`)**.
+- **Gestión institucional:** entregar oportunamente el carné físico y habilitar un respaldo *offline* del código de barras en la app institucional para evitar validaciones manuales que triplican el tiempo de atención.
+
+---
+
+
+
+---
+
+## Cómo verlo o ejecutarlo
+
+### Opción 1:
+
+**https://maicold0930.github.io/Teoria-de-Colas/**
+
+### Opción 2 · Instalación local:
+
+Requiere [Node.js](https://nodejs.org/) (v20.19+ o v22+). Desde la carpeta del proyecto:
 
 ```bash
 npm install
 npm run dev
 ```
 
-El sitio queda en `http://localhost:5173/`.
+El navegador se abrirá automáticamente en `http://localhost:5173/`.
 
-```bash
-npm test
-npm run build
-npm run preview
-```
+> **Nota en Windows (PowerShell):** si PowerShell bloquea `npm` por política de ejecución, ejecuta `npm.cmd install` y `npm.cmd run dev` (o usa el Símbolo del sistema / CMD).
 
-`npm test` comprueba el motor de simulación. `npm run build` genera la versión estática en `dist/`.
+### Comandos de verificación
 
-  
-Integrantes
+| Comando | Descripción |
+| :--- | :--- |
+| `npm test` | Ejecuta las 10 pruebas unitarias del motor y fórmulas analíticas (Vitest). |
+| `npm run build` | Verifica tipos con TypeScript (`tsc --noEmit`) y compila la versión estática en `dist/`. |
+| `npm run preview` | Sirve localmente la compilación de producción (`dist/`) y la abre en el navegador. |
 
-- Michael Daniel Colmenares Valderrama
-- Sara Jiménez Restrepo
-- Sebastián Montoya Foronda
+---
 
-Politécnico Colombiano Jaime Isaza Cadavid · Ingeniería Informática · Medellín, 2026.
+## Integrantes
+
+- **Michael Daniel Colmenares Valderrama**
+- **Sara Jiménez Restrepo**
+- **Sebastián Montoya Foronda**
+
+**Politécnico Colombiano Jaime Isaza Cadavid** · Ingeniería Informática  
+Asignatura: **Investigación de Operaciones** · Medellín, 2026.
